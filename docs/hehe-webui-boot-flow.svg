@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="hehe-webui 登录后初始化链路">
+  <defs>
+    <marker id="w2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="#52525B"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="430" fill="#FFFFFF"/>
+  <g font-family='"SF Pro Text","PingFang SC",system-ui,"Segoe UI",Roboto,sans-serif'>
+    <text x="40" y="32" fill="#171717" font-size="14" font-weight="500">登录后初始化链路（路由守卫）</text>
+
+    <rect x="180" y="48" width="360" height="34" rx="17" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="70" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">login.vue 登录成功（token 入缓存）</text>
+
+    <rect x="180" y="104" width="360" height="48" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="126" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">store.initApp()</text>
+    <text x="360" y="142" text-anchor="middle" fill="#52525B" font-size="12">并行拉取 菜单·权限·用户·字典</text>
+
+    <rect x="180" y="172" width="360" height="48" rx="8" fill="#E5FFF2" stroke="#0FDC78"/>
+    <text x="360" y="194" text-anchor="middle" fill="#004D26" font-size="14" font-weight="500">mergeServerRoute</text>
+    <text x="360" y="210" text-anchor="middle" fill="#004D26" font-size="12">菜单数据 → 动态路由 + routeToMeta</text>
+
+    <rect x="180" y="240" width="360" height="48" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="262" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">registerToRouter + replace</text>
+    <text x="360" y="278" text-anchor="middle" fill="#52525B" font-size="12">注册路由，重定向重进目标页</text>
+
+    <rect x="180" y="308" width="360" height="48" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="330" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">handleInitedNavigation</text>
+    <text x="360" y="346" text-anchor="middle" fill="#52525B" font-size="12">同步 tab · 放行渲染</text>
+
+    <rect x="180" y="376" width="360" height="34" rx="17" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="398" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">进入页面（tab 按路径去重 · keep-alive）</text>
+  </g>
+  <g fill="none" stroke="#52525B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 82 V104" marker-end="url(#w2)"/>
+    <path d="M360 152 V172" marker-end="url(#w2)"/>
+    <path d="M360 220 V240" marker-end="url(#w2)"/>
+    <path d="M360 288 V308" marker-end="url(#w2)"/>
+    <path d="M360 356 V376" marker-end="url(#w2)"/>
+  </g>
+</svg>

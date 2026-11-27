@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600" role="img" aria-label="hehe-webui 整体架构">
+  <defs>
+    <marker id="w1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="#52525B"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="600" fill="#FFFFFF"/>
+  <g font-family='"SF Pro Text","PingFang SC",system-ui,"Segoe UI",Roboto,sans-serif'>
+    <text x="40" y="32" fill="#171717" font-size="14" font-weight="500">hehe-webui 整体架构</text>
+
+    <rect x="240" y="48" width="240" height="32" rx="16" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="360" y="69" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">hehe-server REST API</text>
+
+    <rect x="150" y="104" width="420" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="126" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">请求层 utils/http.ts（axios 封装）</text>
+    <text x="360" y="146" text-anchor="middle" fill="#52525B" font-size="12">token 注入 · 401 跳登录 · code≠0 统一弹错 · GET 加 _t</text>
+
+    <rect x="150" y="186" width="420" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="208" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">service/baseService</text>
+    <text x="360" y="228" text-anchor="middle" fill="#52525B" font-size="12">泛型 get / post / put / delete → IHttpResponse&lt;T&gt;</text>
+
+    <rect x="70" y="268" width="580" height="104" rx="12" fill="#EFEFF2" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="86" y="290" fill="#52525B" font-size="12">应用骨架（登录后初始化）</text>
+
+    <rect x="84" y="298" width="176" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="172" y="318" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">router 守卫</text>
+    <text x="172" y="334" text-anchor="middle" fill="#52525B" font-size="12">动态路由注册</text>
+
+    <rect x="272" y="298" width="176" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="318" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">store · Pinia</text>
+    <text x="360" y="334" text-anchor="middle" fill="#52525B" font-size="12">用户·权限·字典·tab</text>
+
+    <rect x="460" y="298" width="176" height="44" rx="8" fill="#E5FFF2" stroke="#0FDC78"/>
+    <text x="548" y="318" text-anchor="middle" fill="#004D26" font-size="14" font-weight="500">hooks · useView</text>
+    <text x="548" y="334" text-anchor="middle" fill="#004D26" font-size="12">列表页通用业务</text>
+
+    <rect x="70" y="396" width="580" height="104" rx="12" fill="#EFEFF2" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="86" y="418" fill="#52525B" font-size="12">页面与组件</text>
+
+    <rect x="88" y="426" width="272" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="224" y="446" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">views</text>
+    <text x="224" y="462" text-anchor="middle" fill="#52525B" font-size="12">sys · job · oss 列表页 + 弹窗</text>
+
+    <rect x="376" y="426" width="272" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="512" y="446" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">components</text>
+    <text x="512" y="462" text-anchor="middle" fill="#52525B" font-size="12">hehe-* 业务组件 · wang-editor</text>
+
+    <rect x="150" y="524" width="420" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="546" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">constants · utils · types</text>
+    <text x="360" y="566" text-anchor="middle" fill="#52525B" font-size="12">config/app/cacheKey/enum · cache/theme/emits · interface</text>
+
+    <text x="374" y="96" fill="#52525B" font-size="12">axios · token Header</text>
+  </g>
+  <g fill="none" stroke="#52525B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 80 V104" marker-end="url(#w1)"/>
+    <path d="M360 160 V186" marker-end="url(#w1)"/>
+    <path d="M360 242 V268" marker-end="url(#w1)"/>
+    <path d="M360 372 V396" marker-end="url(#w1)"/>
+    <path d="M360 500 V524" marker-end="url(#w1)"/>
+  </g>
+</svg>

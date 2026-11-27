@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476" role="img" aria-label="hehe-server 整体架构">
+  <defs>
+    <marker id="m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="#52525B"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="476" fill="#FFFFFF"/>
+  <g font-family='"SF Pro Text","PingFang SC",system-ui,"Segoe UI",Roboto,sans-serif'>
+    <text x="40" y="32" fill="#171717" font-size="14" font-weight="500">hehe-server 整体架构</text>
+
+    <rect x="296" y="48" width="128" height="32" rx="16" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="69" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">hehe-webui</text>
+
+    <rect x="160" y="104" width="400" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="126" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">请求接入（横切配置）</text>
+    <text x="360" y="146" text-anchor="middle" fill="#52525B" font-size="12">Sa-Token 拦截 · CORS 白名单 · XSS 过滤 · 全局异常</text>
+
+    <rect x="70" y="188" width="580" height="104" rx="12" fill="#EFEFF2" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="86" y="210" fill="#52525B" font-size="12">hehe-admin 业务模块 · 每模块 controller → service → mapper</text>
+
+    <rect x="80" y="218" width="104" height="44" rx="8" fill="#E5FFF2" stroke="#0FDC78"/>
+    <text x="132" y="238" text-anchor="middle" fill="#004D26" font-size="14" font-weight="500">sec</text>
+    <text x="132" y="254" text-anchor="middle" fill="#004D26" font-size="12">认证与防爆破</text>
+
+    <rect x="194" y="218" width="104" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="246" y="238" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">sys</text>
+    <text x="246" y="254" text-anchor="middle" fill="#52525B" font-size="12">RBAC 系统管理</text>
+
+    <rect x="308" y="218" width="104" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="238" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">log</text>
+    <text x="360" y="254" text-anchor="middle" fill="#52525B" font-size="12">登录·操作·异常</text>
+
+    <rect x="422" y="218" width="104" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="474" y="238" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">job</text>
+    <text x="474" y="254" text-anchor="middle" fill="#52525B" font-size="12">Quartz 调度</text>
+
+    <rect x="536" y="218" width="104" height="44" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="588" y="238" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">oss</text>
+    <text x="588" y="254" text-anchor="middle" fill="#52525B" font-size="12">云存储工厂</text>
+
+    <rect x="160" y="316" width="400" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
+    <text x="360" y="338" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">hehe-common 公共支撑</text>
+    <text x="360" y="358" text-anchor="middle" fill="#52525B" font-size="12">Result · 分页 · Redis 工具 · 异常体系 · TreeUtils</text>
+
+    <rect x="54" y="400" width="188" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="148" y="420" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">多数据库</text>
+    <text x="148" y="440" text-anchor="middle" fill="#52525B" font-size="12">MySQL · Oracle · PG · 达梦</text>
+
+    <rect x="266" y="400" width="188" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="360" y="420" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">Redis 缓存</text>
+    <text x="360" y="440" text-anchor="middle" fill="#52525B" font-size="12">会话 · 登录计数 · 参数</text>
+
+    <rect x="478" y="400" width="188" height="56" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <text x="572" y="420" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">云存储</text>
+    <text x="572" y="440" text-anchor="middle" fill="#52525B" font-size="12">七牛 · 阿里云 · 腾讯云</text>
+
+    <text x="374" y="96" fill="#52525B" font-size="12">HTTP · token Header</text>
+  </g>
+  <g fill="none" stroke="#52525B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 80 V104" marker-end="url(#m1)"/>
+    <path d="M360 160 V186" marker-end="url(#m1)"/>
+    <path d="M360 292 V316" marker-end="url(#m1)"/>
+    <path d="M148 384 V400" marker-end="url(#m1)"/>
+    <path d="M360 384 V400" marker-end="url(#m1)"/>
+    <path d="M572 384 V400" marker-end="url(#m1)"/>
+  </g>
+  <path d="M360 372 V384 M148 384 H572" fill="none" stroke="#171717" stroke-opacity="0.12" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
