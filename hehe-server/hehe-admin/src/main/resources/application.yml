@@ -1,0 +1,96 @@
+# Tomcat
+server:
+  # 只监听回环地址，外部无法直连8080
+  address: 127.0.0.1
+  tomcat:
+    uri-encoding: UTF-8
+    threads:
+      max: 1000
+      min-spare: 30
+  port: 8080
+  servlet:
+    context-path: /hehe-admin
+    session:
+      cookie:
+        http-only: true
+
+knife4j:
+  enable: false
+  basic:
+    enable: false
+    username: admin
+    password: admin
+  setting:
+    enableFooter: false
+
+# 接口文档（显式声明，消除 SpringDoc 默认开启的告警；prod 环境覆盖为 false）
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+spring:
+  # 排除 Sa-Token Redis DAO 的无条件自动装配，改由 SaTokenDaoConfig 按 hehe.redis.open 条件注册
+  autoconfigure:
+    exclude: cn.dev33.satoken.dao.SaTokenDaoForRedisTemplate
+  # 环境 dev|test|prod
+  profiles:
+    active: dev
+  messages:
+    encoding: UTF-8
+    basename: i18n/messages
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      enabled: true
+
+# 是否开启redis缓存  true开启   false关闭
+hehe:
+  redis:
+    open: false
+  cors:
+    # 允许跨域的来源白名单（协议+域名+端口），为空则不放行任何跨域请求
+    allowed-origins: []
+    #示例：- http://localhost:5173
+
+# Sa-Token 认证配置
+sa-token:
+  # token 名称（前端请求头，不可变更：前端契约）
+  token-name: token
+  # token 有效期（秒），默认 12 小时
+  timeout: 43200
+  # token 风格
+  token-style: uuid
+  # 允许同一账号多地登录
+  is-concurrent: true
+  # 多端登录共享同一 token
+  is-share: true
+  # 关闭尝试读取 cookie
+  is-read-cookie: false
+
+#mybatis
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: io.hehe.modules.*.entity
+  global-config:
+    #数据库相关配置
+    db-config:
+      #主键类型
+      id-type: ASSIGN_ID
+    banner: false
+  #原生配置
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  configuration-properties:
+    prefix:
+    blobType: BLOB
+    boolValue: TRUE

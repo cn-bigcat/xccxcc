@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="io.hehe.modules.sys.mapper.SysRoleUserMapper">
+
+    <delete id="deleteByRoleIds">
+        delete from sys_role_user where role_id in
+        <foreach item="roleId" collection="roleIds" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByUserIds">
+        delete from sys_role_user where user_id in
+        <foreach item="userId" collection="userIds" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+
+    <select id="getRoleIdList" resultType="long">
+        select role_id from sys_role_user where user_id = #{userId}
+    </select>
+
+    <select id="getRoleCodeList" resultType="string">
+        select r.code
+        from sys_role_user ru
+        inner join sys_role r on r.id = ru.role_id
+        where ru.user_id = #{userId} and r.code is not null and r.code != ''
+    </select>
+
+</mapper>

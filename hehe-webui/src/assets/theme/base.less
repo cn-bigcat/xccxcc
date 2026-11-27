@@ -1,0 +1,47 @@
+//定义基础色
+
+//主色
+
+body {
+  --color-primary: #409eff;
+  --color-primary-light: rgb(64 158 255 / 8%);
+  --hh-bg-page: #f0f2f5;
+  --hh-bg-container: #ffffff;
+  --hh-bg-elevated: #ffffff;
+  --hh-bg-overlay: #ffffff;
+  --hh-bg-muted: #f5f7fa;
+  --hh-bg-hover: rgba(0, 0, 0, 0.04);
+  --hh-border-color: #f0f0f0;
+  --hh-border-color-light: #f4f4f4;
+  --hh-text-primary: #595959;
+  --hh-text-secondary: #8c8c8c;
+  --hh-text-emphasis: #262626;
+  --hh-shadow-color: rgba(0, 0, 0, 0.08);
+  --hh-scrollbar-thumb: hsla(0, 0%, 54.9%, 0.3);
+  --hh-scrollbar-thumb-hover: hsla(0, 0%, 54.9%, 0.5);
+  --hh-mask-bg: #ffffff;
+}
+
+@--color-primary:~ 'var(--color-primary)';
+@--color-primary-light:~ 'var(--color-primary-light)';
+
+@text: #595959;
+@text-2: #8c8c8c;
+
+//导航菜单
+@dark-text: rgb(255 255 255 / 66%);
+@dark-text-active: #eee;
+@dark-bg: #263238;
+@dark-bg-active: @--color-primary;
+
+@light-text: @text;
+@light-text-active: @--color-primary;
+@light-bg: #fff;
+@light-bg-active: @--color-primary-light;
+
+@primary-text: rgb(255 255 255 / 66%);
+@primary-text-2: rgb(255 255 255 / 65%);
+@primary-text-active: #fff;
+@primary-bg: @--color-primary;
+@primary-bg-light: @--color-primary-light;
+@primary-bg-active: @--color-primary-light;
