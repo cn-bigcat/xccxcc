@@ -6,8 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.hehe.common.constant.Constant;
 import io.hehe.common.query.PageQueryUtils;
 import io.hehe.common.utils.ConvertUtils;
-import io.hehe.modules.sec.user.SecurityUser;
-import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.common.security.CurrentActor.Actor;
 import io.hehe.modules.sys.dto.SysRoleDTO;
 import io.hehe.modules.sys.entity.SysRoleEntity;
 import io.hehe.modules.sys.enums.SuperAdminEnum;
@@ -61,9 +60,9 @@ public class SysRoleService {
      * @param query 查询条件
      * @return 分页结果
      */
-    public Page<SysRoleDTO> page(SysRoleQuery query) {
+    public Page<SysRoleDTO> page(SysRoleQuery query, Actor actor) {
         Page<SysRoleEntity> page = PageQueryUtils.build(query, Constant.CREATE_DATE, false, ALLOWED_ORDER_FIELDS);
-        Page<SysRoleEntity> entityPage = sysRoleMapper.selectPage(page, getWrapper(query));
+        Page<SysRoleEntity> entityPage = sysRoleMapper.selectPage(page, getWrapper(query, actor));
         return ConvertUtils.sourceToTarget(entityPage, SysRoleDTO.class);
     }
 
@@ -73,8 +72,8 @@ public class SysRoleService {
      * @param query 查询条件
      * @return 角色列表
      */
-    public List<SysRoleDTO> list(SysRoleQuery query) {
-        List<SysRoleEntity> entityList = sysRoleMapper.selectList(getWrapper(query));
+    public List<SysRoleDTO> list(SysRoleQuery query, Actor actor) {
+        List<SysRoleEntity> entityList = sysRoleMapper.selectList(getWrapper(query, actor));
         return ConvertUtils.sourceToTarget(entityList, SysRoleDTO.class);
     }
 
@@ -134,13 +133,12 @@ public class SysRoleService {
      * @param query 查询对象
      * @return 查询条件
      */
-    private LambdaQueryWrapper<SysRoleEntity> getWrapper(SysRoleQuery query) {
+    private LambdaQueryWrapper<SysRoleEntity> getWrapper(SysRoleQuery query, Actor actor) {
         LambdaQueryWrapper<SysRoleEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(StrUtil.isNotBlank(query.getName()), SysRoleEntity::getName, query.getName());
 
-        UserDetail user = SecurityUser.getUser();
-        if (user.getSuperAdmin() == SuperAdminEnum.NO.value()) {
-            query.setDeptIdList(sysDeptService.getSubDeptIdList(user.getDeptId()));
+        if (actor.superAdmin() == SuperAdminEnum.NO.value()) {
+            query.setDeptIdList(sysDeptService.getSubDeptIdList(actor.deptId()));
             wrapper.in(query.getDeptIdList() != null, SysRoleEntity::getDeptId, query.getDeptIdList());
         }
         return wrapper;

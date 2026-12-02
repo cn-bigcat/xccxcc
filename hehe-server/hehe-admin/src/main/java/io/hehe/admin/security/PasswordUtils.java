@@ -1,4 +1,4 @@
-package io.hehe.modules.sec.password;
+package io.hehe.admin.security;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 

@@ -5,18 +5,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.hehe.admin.annotation.LogOperation;
 import io.hehe.admin.utils.ExcelUtils;
 import io.hehe.common.constant.Constant;
-import io.hehe.common.exception.ErrorCode;
-import io.hehe.common.utils.ConvertUtils;
+import io.hehe.common.security.CurrentActor;
 import io.hehe.common.utils.Result;
 import io.hehe.common.validator.AssertUtils;
 import io.hehe.common.validator.ValidatorUtils;
 import io.hehe.common.validator.group.AddGroup;
 import io.hehe.common.validator.group.DefaultGroup;
 import io.hehe.common.validator.group.UpdateGroup;
-import io.hehe.modules.sec.password.PasswordUtils;
-import io.hehe.modules.sec.user.SecurityUser;
-import io.hehe.modules.sec.user.UserDetail;
-import io.hehe.modules.sys.dto.PasswordDTO;
 import io.hehe.modules.sys.dto.SysUserDTO;
 import io.hehe.modules.sys.excel.SysUserExcel;
 import io.hehe.modules.sys.query.SysUserQuery;
@@ -46,6 +41,7 @@ import java.util.List;
 public class SysUserController {
     private final SysUserService sysUserService;
     private final SysRoleUserService sysRoleUserService;
+    private final CurrentActor currentActor;
 
     @GetMapping("page")
     @Operation(summary = "分页")
@@ -60,7 +56,7 @@ public class SysUserController {
     })
     @SaCheckPermission("sys:user:page")
     public Result<Page<SysUserDTO>> page(@Valid SysUserQuery query) {
-        Page<SysUserDTO> page = sysUserService.page(query);
+        Page<SysUserDTO> page = sysUserService.page(query, currentActor.get());
 
         return new Result<Page<SysUserDTO>>().ok(page);
     }
@@ -76,32 +72,6 @@ public class SysUserController {
         data.setRoleIdList(roleIdList);
 
         return new Result<SysUserDTO>().ok(data);
-    }
-
-    @GetMapping("info")
-    @Operation(summary = "登录用户信息")
-    public Result<SysUserDTO> info() {
-        SysUserDTO data = ConvertUtils.sourceToTarget(SecurityUser.getUser(), SysUserDTO.class);
-        return new Result<SysUserDTO>().ok(data);
-    }
-
-    @PutMapping("password")
-    @Operation(summary = "修改密码")
-    @LogOperation("修改密码")
-    public Result<Void> password(@RequestBody PasswordDTO dto) {
-        //效验数据
-        ValidatorUtils.validateEntity(dto);
-
-        UserDetail user = SecurityUser.getUser();
-
-        //原密码不正确
-        if (!PasswordUtils.matches(dto.getPassword(), user.getPassword())) {
-            return new Result<Void>().error(ErrorCode.PASSWORD_ERROR);
-        }
-
-        sysUserService.updatePassword(user.getId(), dto.getNewPassword());
-
-        return new Result<>();
     }
 
     @PostMapping
@@ -138,7 +108,7 @@ public class SysUserController {
         //效验数据
         AssertUtils.isArrayEmpty(ids, "id");
 
-        sysUserService.delete(ids);
+        sysUserService.delete(ids, currentActor.get().id());
 
         return new Result<>();
     }
@@ -149,7 +119,7 @@ public class SysUserController {
     @SaCheckPermission("sys:user:export")
     @Parameter(name = "username", description = "用户名", in = ParameterIn.QUERY, ref = "String")
     public void export(SysUserQuery query, HttpServletResponse response) throws Exception {
-        List<SysUserDTO> list = sysUserService.list(query);
+        List<SysUserDTO> list = sysUserService.list(query, currentActor.get());
 
         ExcelUtils.exportExcelToTarget(response, null, "用户管理", list, SysUserExcel.class);
     }

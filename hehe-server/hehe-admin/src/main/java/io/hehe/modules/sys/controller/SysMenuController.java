@@ -7,9 +7,8 @@ import io.hehe.common.utils.Result;
 import io.hehe.common.validator.AssertUtils;
 import io.hehe.common.validator.ValidatorUtils;
 import io.hehe.common.validator.group.DefaultGroup;
-import io.hehe.modules.sec.service.AuthService;
-import io.hehe.modules.sec.user.SecurityUser;
-import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.common.security.CurrentActor;
+import io.hehe.modules.sys.service.SysAuthorizationService;
 import io.hehe.modules.sys.dto.SysMenuDTO;
 import io.hehe.modules.sys.enums.MenuTypeEnum;
 import io.hehe.modules.sys.service.SysMenuService;
@@ -34,13 +33,13 @@ import java.util.Set;
 @AllArgsConstructor
 public class SysMenuController {
     private final SysMenuService sysMenuService;
-    private final AuthService authService;
+    private final SysAuthorizationService authorizationService;
+    private final CurrentActor currentActor;
 
     @GetMapping("nav")
     @Operation(summary = "导航")
     public Result<List<SysMenuDTO>> nav() {
-        UserDetail user = SecurityUser.getUser();
-        List<SysMenuDTO> list = sysMenuService.getUserMenuList(user, MenuTypeEnum.MENU.value());
+        List<SysMenuDTO> list = sysMenuService.getUserMenuList(currentActor.get(), MenuTypeEnum.MENU.value());
 
         return new Result<List<SysMenuDTO>>().ok(list);
     }
@@ -48,8 +47,8 @@ public class SysMenuController {
     @GetMapping("permissions")
     @Operation(summary = "权限标识")
     public Result<Set<String>> permissions() {
-        UserDetail user = SecurityUser.getUser();
-        Set<String> set = authService.getUserPermissions(user);
+        CurrentActor.Actor actor = currentActor.get();
+        Set<String> set = authorizationService.getUserPermissions(actor.id(), actor.superAdmin());
 
         return new Result<Set<String>>().ok(set);
     }
@@ -122,8 +121,7 @@ public class SysMenuController {
     @Operation(summary = "角色菜单权限")
     @SaCheckPermission("sys:menu:select")
     public Result<List<SysMenuDTO>> select() {
-        UserDetail user = SecurityUser.getUser();
-        List<SysMenuDTO> list = sysMenuService.getUserMenuList(user, null);
+        List<SysMenuDTO> list = sysMenuService.getUserMenuList(currentActor.get(), null);
 
         return new Result<List<SysMenuDTO>>().ok(list);
     }

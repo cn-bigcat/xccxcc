@@ -3,6 +3,7 @@ package io.hehe.modules.sec.service;
 import cn.dev33.satoken.stp.StpInterface;
 import io.hehe.modules.sec.user.SecurityUser;
 import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.modules.sys.service.SysAuthorizationService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -17,12 +18,12 @@ import java.util.List;
 @Component
 @AllArgsConstructor
 public class StpInterfaceImpl implements StpInterface {
-    private final AuthService authService;
+    private final SysAuthorizationService authorizationService;
 
     @Override
     public List<String> getPermissionList(Object loginId, String loginType) {
         UserDetail user = SecurityUser.getUser();
-        return new ArrayList<>(authService.getUserPermissions(user));
+        return new ArrayList<>(authorizationService.getUserPermissions(user.getId(), user.getSuperAdmin()));
     }
 
     /**
@@ -36,6 +37,6 @@ public class StpInterfaceImpl implements StpInterface {
     @Override
     public List<String> getRoleList(Object loginId, String loginType) {
         UserDetail user = SecurityUser.getUser();
-        return new ArrayList<>(authService.getUserRoleCodes(user.getId()));
+        return new ArrayList<>(authorizationService.getUserRoleCodes(user.getId()));
     }
 }

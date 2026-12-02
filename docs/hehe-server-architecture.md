@@ -82,7 +82,8 @@ hehe-common
 | `SaTokenDaoConfig` | 条件装配：`hehe.redis.open=true` 时注册 Sa-Token Redis 会话 DAO（排除官方无条件自动装配） |
 | `StpInterfaceImpl` | Sa-Token 权限/角色供给，从数据库读取（多角色 join 已 distinct 去重） |
 | `LoginAttemptService` | 登录防爆破：Redis 模式（INCR + TTL 锁定键）跨实例共享；内存模式仅单实例开发用 |
-| `AuthService` | 超管走全量权限，普通用户走角色关联；数据权限部门列表查询 |
+| `SysAuthorizationService`（modules/sys） | 为认证模块提供菜单权限、角色和部门范围查询，Mapper 由 sys 持有 |
+| `CurrentActor` / `SessionCurrentActor` | sys 控制器通过接口获取操作者并传给业务服务；Sa-Token 会话读取实现在 sec |
 | `FilterConfig` / `WebMvcConfig` / `HeheCorsProperties` | XSS/Druid 过滤器注册、CORS 白名单（配置化，禁反射任意 Origin） |
 
 授权模型（modules/sys）：

@@ -3,6 +3,7 @@ package io.hehe.modules.sys.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.hehe.admin.annotation.LogOperation;
+import io.hehe.common.security.CurrentActor;
 import io.hehe.common.constant.Constant;
 import io.hehe.common.utils.Result;
 import io.hehe.common.validator.AssertUtils;
@@ -37,6 +38,7 @@ import java.util.List;
 @AllArgsConstructor
 public class SysRoleController {
     private final SysRoleService sysRoleService;
+    private final CurrentActor currentActor;
     private final SysRoleMenuService sysRoleMenuService;
     private final SysRoleDataScopeService sysRoleDataScopeService;
 
@@ -51,7 +53,7 @@ public class SysRoleController {
     })
     @SaCheckPermission("sys:role:page")
     public Result<Page<SysRoleDTO>> page(@Valid SysRoleQuery query) {
-        Page<SysRoleDTO> page = sysRoleService.page(query);
+        Page<SysRoleDTO> page = sysRoleService.page(query, currentActor.get());
 
         return new Result<Page<SysRoleDTO>>().ok(page);
     }
@@ -60,7 +62,7 @@ public class SysRoleController {
     @Operation(summary = "列表")
     @SaCheckPermission("sys:role:list")
     public Result<List<SysRoleDTO>> list() {
-        List<SysRoleDTO> data = sysRoleService.list(new SysRoleQuery());
+        List<SysRoleDTO> data = sysRoleService.list(new SysRoleQuery(), currentActor.get());
 
         return new Result<List<SysRoleDTO>>().ok(data);
     }

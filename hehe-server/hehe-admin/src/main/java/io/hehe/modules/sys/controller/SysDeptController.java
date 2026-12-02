@@ -2,6 +2,7 @@ package io.hehe.modules.sys.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.hehe.admin.annotation.LogOperation;
+import io.hehe.common.security.CurrentActor;
 import io.hehe.common.utils.Result;
 import io.hehe.common.validator.AssertUtils;
 import io.hehe.common.validator.ValidatorUtils;
@@ -29,12 +30,13 @@ import java.util.List;
 @AllArgsConstructor
 public class SysDeptController {
     private final SysDeptService sysDeptService;
+    private final CurrentActor currentActor;
 
     @GetMapping("list")
     @Operation(summary = "列表")
     @SaCheckPermission("sys:dept:list")
     public Result<List<SysDeptDTO>> list() {
-        List<SysDeptDTO> list = sysDeptService.list(new SysDeptQuery());
+        List<SysDeptDTO> list = sysDeptService.list(new SysDeptQuery(), currentActor.get());
 
         return new Result<List<SysDeptDTO>>().ok(list);
     }

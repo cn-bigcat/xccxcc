@@ -7,9 +7,8 @@ import io.hehe.common.exception.ErrorCode;
 import io.hehe.common.exception.HeheException;
 import io.hehe.common.query.PageQueryUtils;
 import io.hehe.common.utils.ConvertUtils;
-import io.hehe.modules.sec.password.PasswordUtils;
-import io.hehe.modules.sec.user.SecurityUser;
-import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.admin.security.PasswordUtils;
+import io.hehe.common.security.CurrentActor.Actor;
 import io.hehe.modules.sys.dto.SysUserDTO;
 import io.hehe.modules.sys.entity.SysUserEntity;
 import io.hehe.modules.sys.enums.SuperAdminEnum;
@@ -55,8 +54,8 @@ public class SysUserService {
      * @param query 查询条件
      * @return 分页结果
      */
-    public Page<SysUserDTO> page(SysUserQuery query) {
-        applyDataScope(query);
+    public Page<SysUserDTO> page(SysUserQuery query, Actor actor) {
+        applyDataScope(query, actor);
         Page<SysUserEntity> page = PageQueryUtils.build(query, Constant.CREATE_DATE, false, ALLOWED_ORDER_FIELDS);
         List<SysUserEntity> list = sysUserMapper.selectPageList(page, query);
 
@@ -70,8 +69,8 @@ public class SysUserService {
      * @param query 查询条件
      * @return 用户列表
      */
-    public List<SysUserDTO> list(SysUserQuery query) {
-        applyDataScope(query);
+    public List<SysUserDTO> list(SysUserQuery query, Actor actor) {
+        applyDataScope(query, actor);
         List<SysUserEntity> entityList = sysUserMapper.selectQueryList(query);
 
         return ConvertUtils.sourceToTarget(entityList, SysUserDTO.class);
@@ -141,8 +140,7 @@ public class SysUserService {
      * @param ids 用户ID数组
      */
     @Transactional(rollbackFor = Exception.class)
-    public void delete(Long[] ids) {
-        Long currentUserId = SecurityUser.getUserId();
+    public void delete(Long[] ids, Long currentUserId) {
         for (Long id : ids) {
             SysUserEntity user = sysUserMapper.selectById(id);
             if (user == null) {
@@ -197,10 +195,9 @@ public class SysUserService {
      *
      * @param query 查询对象
      */
-    private void applyDataScope(SysUserQuery query) {
-        UserDetail user = SecurityUser.getUser();
-        if (user.getSuperAdmin() == SuperAdminEnum.NO.value()) {
-            query.setDeptIdList(sysDeptService.getSubDeptIdList(user.getDeptId()));
+    private void applyDataScope(SysUserQuery query, Actor actor) {
+        if (actor.superAdmin() == SuperAdminEnum.NO.value()) {
+            query.setDeptIdList(sysDeptService.getSubDeptIdList(actor.deptId()));
             return;
         }
         query.setDeptIdList(null);

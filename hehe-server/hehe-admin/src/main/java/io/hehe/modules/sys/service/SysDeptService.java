@@ -6,8 +6,7 @@ import io.hehe.common.exception.ErrorCode;
 import io.hehe.common.exception.HeheException;
 import io.hehe.common.utils.ConvertUtils;
 import io.hehe.common.utils.TreeUtils;
-import io.hehe.modules.sec.user.SecurityUser;
-import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.common.security.CurrentActor.Actor;
 import io.hehe.modules.sys.dto.SysDeptDTO;
 import io.hehe.modules.sys.entity.SysDeptEntity;
 import io.hehe.modules.sys.enums.SuperAdminEnum;
@@ -46,10 +45,9 @@ public class SysDeptService {
      * @param query 查询条件
      * @return 部门树
      */
-    public List<SysDeptDTO> list(SysDeptQuery query) {
-        UserDetail user = SecurityUser.getUser();
-        if (user.getSuperAdmin() == SuperAdminEnum.NO.value()) {
-            query.setDeptIdList(getSubDeptIdList(user.getDeptId()));
+    public List<SysDeptDTO> list(SysDeptQuery query, Actor actor) {
+        if (actor.superAdmin() == SuperAdminEnum.NO.value()) {
+            query.setDeptIdList(getSubDeptIdList(actor.deptId()));
         }
 
         List<SysDeptEntity> entityList = sysDeptMapper.getList(query);

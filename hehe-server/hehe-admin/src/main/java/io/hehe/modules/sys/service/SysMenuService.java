@@ -5,7 +5,7 @@ import io.hehe.common.exception.ErrorCode;
 import io.hehe.common.exception.HeheException;
 import io.hehe.common.utils.ConvertUtils;
 import io.hehe.common.utils.TreeUtils;
-import io.hehe.modules.sec.user.UserDetail;
+import io.hehe.common.security.CurrentActor.Actor;
 import io.hehe.modules.sys.dto.SysMenuDTO;
 import io.hehe.modules.sys.entity.SysMenuEntity;
 import io.hehe.modules.sys.enums.SuperAdminEnum;
@@ -99,12 +99,12 @@ public class SysMenuService {
      * @param menuType 菜单类型
      * @return 菜单列表
      */
-    public List<SysMenuDTO> getUserMenuList(UserDetail user, Integer menuType) {
+    public List<SysMenuDTO> getUserMenuList(Actor user, Integer menuType) {
         List<SysMenuEntity> menuList;
-        if (user.getSuperAdmin() == SuperAdminEnum.YES.value()) {
+        if (user.superAdmin() == SuperAdminEnum.YES.value()) {
             menuList = sysMenuMapper.getMenuList(menuType);
         } else {
-            menuList = sysMenuMapper.getUserMenuList(user.getId(), menuType);
+            menuList = sysMenuMapper.getUserMenuList(user.id(), menuType);
         }
 
         List<SysMenuDTO> dtoList = ConvertUtils.sourceToTarget(menuList, SysMenuDTO.class);

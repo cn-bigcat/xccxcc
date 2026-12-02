@@ -24,6 +24,12 @@ hehe-server
 └── hehe-admin     应用层：sec（认证）、sys（系统管理）、log（审计）、oss（对象存储）、job（定时任务）
 ```
 
+父 POM 聚合构建并管理共用依赖的版本；各子模块在自己的 `dependencies` 中声明所需依赖。数据库驱动、连接池和 OpenAPI UI 由 `hehe-admin` 引入，不随 `hehe-common` 传递。
+
+`sec` 管理登录与会话，通过 `sys` 的 `SysAuthorizationService` 查询权限、角色和部门范围，不直接访问 `sys` 的 Mapper。`sys` 不引用 `sec`：需要当前身份的控制器通过 `CurrentActor` 获取操作者，再显式传给业务服务。新增功能沿用这个方向，不要从请求参数接收操作者的权限标志。
+
+独立业务模块只需依赖 `hehe-common` 即可使用 `io.hehe.common.security.CurrentActor`；运行时由 `hehe-admin` 中的 `SessionCurrentActor` 提供 Sa-Token 会话实现。
+
 ### 快速开始
 
 1. 准备 MySQL 8+，执行 `hehe-admin/db/mysql.sql` 初始化库表（其他方言脚本在同目录）

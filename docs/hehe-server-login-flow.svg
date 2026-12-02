@@ -26,7 +26,7 @@
     <text x="360" y="346" text-anchor="middle" fill="#004D26" font-size="12">uuid 风格 · 有效期 12h</text>
 
     <rect x="180" y="376" width="360" height="48" rx="8" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>
-    <text x="360" y="398" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">AuthService 装载用户上下文</text>
+    <text x="360" y="398" text-anchor="middle" fill="#171717" font-size="14" font-weight="500">查询授权部门，装载用户上下文</text>
     <text x="360" y="414" text-anchor="middle" fill="#52525B" font-size="12">权限 · 角色 · 数据权限部门范围</text>
 
     <rect x="180" y="444" width="360" height="34" rx="17" fill="#F7F7F8" stroke="#171717" stroke-opacity="0.12"/>

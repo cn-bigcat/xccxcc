@@ -14,14 +14,14 @@ import io.hehe.modules.log.enums.LoginOperationEnum;
 import io.hehe.modules.log.enums.LoginStatusEnum;
 import io.hehe.modules.log.service.SysLogLoginService;
 import io.hehe.modules.sec.dto.LoginDTO;
-import io.hehe.modules.sec.password.PasswordUtils;
-import io.hehe.modules.sec.service.AuthService;
+import io.hehe.admin.security.PasswordUtils;
 import io.hehe.modules.sec.service.CaptchaService;
 import io.hehe.modules.sec.service.LoginAttemptService;
 import io.hehe.modules.sec.user.SecurityUser;
 import io.hehe.modules.sec.user.UserDetail;
 import io.hehe.modules.sys.dto.SysUserDTO;
 import io.hehe.modules.sys.enums.UserStatusEnum;
+import io.hehe.modules.sys.service.SysAuthorizationService;
 import io.hehe.modules.sys.service.SysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -51,7 +51,7 @@ import java.util.Map;
 @AllArgsConstructor
 public class LoginController {
     private final SysUserService sysUserService;
-    private final AuthService authService;
+    private final SysAuthorizationService authorizationService;
     private final CaptchaService captchaService;
     private final LoginAttemptService loginAttemptService;
     private final SysLogLoginService sysLogLoginService;
@@ -138,7 +138,7 @@ public class LoginController {
         //登录成功：建立 Sa-Token 会话并写入用户模型
         loginAttemptService.onSuccess(login.getUsername());
         UserDetail userDetail = ConvertUtils.sourceToTarget(user, UserDetail.class);
-        userDetail.setDeptIdList(authService.getDataScopeList(user.getId()));
+        userDetail.setDeptIdList(authorizationService.getDataScopeList(user.getId()));
 
         StpUtil.login(user.getId());
         StpUtil.getSession().set(Constant.SESSION_USER_KEY, userDetail);
